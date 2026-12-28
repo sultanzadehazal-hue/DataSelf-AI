@@ -1,0 +1,5 @@
+supplier_id,invoice_number,amount
+101,INV-001,500
+101,INV-001,500
+101,INV-002,700
+101,INV-002,900
