@@ -1,3 +1,4 @@
+
 import httpx
 import json
 
@@ -8,6 +9,7 @@ from .config import (
     cloud_ai_configured
 )
 from .memory import get_memories
+from .offline_assistant import offline_reply
 
 
 LANGUAGES = {
@@ -121,7 +123,7 @@ async def get_reply(history, language="ru", diagnostics=None):
     selected = get_language(language)
 
     if not cloud_ai_configured():
-        return selected["no_cloud"]
+        return offline_reply(history, language, diagnostics)
 
     system_message = (
         SYSTEM_PROMPT
@@ -187,7 +189,10 @@ async def get_reply(history, language="ru", diagnostics=None):
         "temperature": 0.3
     }
 
-    return await send_ai_request(payload, language)
+    cloud_reply = await send_ai_request(payload, language)
+    if cloud_reply.startswith(selected["api_error"]):
+        return offline_reply(history, language, diagnostics)
+    return cloud_reply
 
 
 async def analyze_diagnostics(diagnostics, language="ru"):
@@ -195,7 +200,7 @@ async def analyze_diagnostics(diagnostics, language="ru"):
     selected = get_language(language)
 
     if not cloud_ai_configured():
-        return selected["no_cloud"]
+        return offline_reply([{"role": "user", "content": "diagnostic audit results"}], language, diagnostics)
 
     diagnostics_json = json.dumps(
         diagnostics,
@@ -235,12 +240,9 @@ async def analyze_diagnostics(diagnostics, language="ru"):
         result = await send_ai_request(payload, language)
 
         if result.startswith(selected["api_error"]):
-            return f"{selected['analyst_error']}: {result}"
+            return offline_reply([{"role": "user", "content": "diagnostic audit results"}], language, diagnostics)
 
         return result
 
     except Exception:
-        return (
-            f"{selected['analyst_error']}: "
-            f"{selected['unexpected_error']}"
-        )
+        return offline_reply([{"role": "user", "content": "diagnostic audit results"}], language, diagnostics)

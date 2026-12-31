@@ -4,14 +4,16 @@ cd /d "%~dp0"
 
 if not exist ".venv\Scripts\python.exe" (
     echo Creating Python virtual environment...
-    py -3 -m venv .venv
+    py -3.10 -m venv .venv
     if errorlevel 1 (
-        python -m venv .venv
+        echo ERROR: Python 3.10 was not found. Install Python 3.10 and try again.
+        pause
+        exit /b 1
     )
 )
 
 if not exist ".venv\Scripts\python.exe" (
-    echo ERROR: Python 3 was not found. Install Python 3.10 or newer and try again.
+    echo ERROR: Python 3 was not found. Install Python 3.10 and try again.
     pause
     exit /b 1
 )

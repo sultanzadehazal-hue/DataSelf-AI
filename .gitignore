@@ -5,3 +5,9 @@ __pycache__/
 *.db
 app/uploads/*
 !app/uploads/.gitkeep
+
+# Local secrets and credentials
+.env.*
+!.env.example
+*.pem
+*.key

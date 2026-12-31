@@ -65,6 +65,15 @@ def init_db():
         """)
 
         conn.execute("""
+            CREATE TABLE IF NOT EXISTS financial_audit_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                file_name TEXT NOT NULL,
+                result TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        conn.execute("""
             CREATE TABLE IF NOT EXISTS latest_diagnostics (
                 id INTEGER PRIMARY KEY CHECK (id = 1),
                 data TEXT NOT NULL,
@@ -272,3 +281,42 @@ def get_diagnostic(diagnostic_id):
         result["analysis"] = None
 
     return result
+
+
+def save_financial_audit(file_name, result):
+    with connect() as conn:
+        cursor = conn.execute(
+            "INSERT INTO financial_audit_history (file_name, result) VALUES (?, ?)",
+            (file_name, json.dumps(result, ensure_ascii=False))
+        )
+        return cursor.lastrowid
+
+
+def get_financial_audit_history(limit=50):
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT id, file_name, created_at, result FROM financial_audit_history ORDER BY id DESC LIMIT ?",
+            (limit,)
+        ).fetchall()
+    output = []
+    for row in rows:
+        item = dict(row)
+        result = json.loads(item.pop("result"))
+        item["total_rows"] = result.get("total_rows", 0)
+        item["findings_count"] = result.get("findings_count", 0)
+        item["severity_counts"] = result.get("severity_counts", {})
+        output.append(item)
+    return output
+
+
+def get_financial_audit(audit_id):
+    with connect() as conn:
+        row = conn.execute(
+            "SELECT id, file_name, result, created_at FROM financial_audit_history WHERE id = ?",
+            (audit_id,)
+        ).fetchone()
+    if row is None:
+        return None
+    item = dict(row)
+    item["result"] = json.loads(item["result"])
+    return item

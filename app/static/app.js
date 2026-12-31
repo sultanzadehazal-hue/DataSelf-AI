@@ -11,6 +11,7 @@ const language = document.getElementById('language');
 const LANGUAGE_KEY = 'dataself_language';
 
 let latestAnalysis = null;
+let latestFinancialAudit = null;
 let currentChatId = 'default';
 let selectedDiagnosticId = localStorage.getItem('dataself_selected_diagnostic') || null;
 let chats = [];
@@ -31,6 +32,12 @@ const translations = {
         diagnostics: 'Диагностика',
         aiAnalyst: 'AI Аналитик',
         reports: 'Отчёты',
+        financialAudit: 'Финансовый аудит',
+        financialAuditTitle: 'AI Financial Auditor',
+        financialAuditDescription: 'Независимая проверка финансовых данных ERP.',
+        auditUploadTitle: 'Загрузите финансовые данные',
+        auditUploadDescription: 'Загрузите выгрузку счетов или операций в CSV или XLSX.',
+        runAudit: 'Запустить финансовый аудит', auditRecords: 'Проверено записей', auditFindings: 'Найдено замечаний', auditFindingsTitle: 'Результаты аудита', auditDisclaimer: 'Результаты требуют проверки человеком и не являются доказательством мошенничества или автоматическим исправлением.', auditCorrectionTitle: 'Предлагаемые исправления', auditCorrectionIntro: 'Выберите предложения и подтвердите. Исходный файл не изменяется.', auditOldValue: 'Было', auditNewValue: 'Станет', auditApprove: 'Подтвердить выбранные исправления и скачать копию', auditNoCorrections: 'Безопасных форматных исправлений не найдено.', auditConfirm: 'Подтвердить выбранные исправления?', auditApplied: 'Исправленная копия подготовлена.', auditNoSelection: 'Сначала выберите исправления.', auditCorrectionError: 'Не удалось подготовить исправленную копию.', auditNoFindings: 'По поддерживаемым правилам проблем не обнаружено.', auditRunning: 'Выполняется финансовый аудит...', auditDone: 'Финансовый аудит завершён.', auditError: 'Ошибка финансового аудита', auditRows: 'Строки', auditCritical: 'Критично', auditWarning: 'Предупреждение', auditInfo: 'Информация', auditRecommendation: 'Рекомендация: сверить исходные документы и историю операций.', auditAiExplanation: 'Объяснение AI', auditHistoryTitle: 'Последние аудиты', auditHistoryEmpty: 'История аудитов пока пуста.', ruleDuplicateInvoice: 'Повторяющийся номер счёта', ruleDuplicateTx: 'Повторяющийся идентификатор операции', ruleZero: 'Нулевая сумма операции', ruleNegative: 'Отрицательная сумма операции', ruleOverdue: 'Возможная просроченная задолженность', ruleBadAmount: 'Некорректный формат суммы', ruleMissingAmount: 'Не найдена колонка суммы',
         myChats: 'МОИ ЧАТЫ',
         newChat: 'Создать новый чат',
         newChatName: 'Новый диалог',
@@ -132,6 +139,7 @@ const translations = {
         diagnostics: 'Diagnostics',
         aiAnalyst: 'AI Analyst',
         reports: 'Reports',
+        financialAudit: 'Financial Audit', financialAuditTitle: 'AI Financial Auditor', financialAuditDescription: 'Independent checks of ERP financial data.', auditUploadTitle: 'Upload financial data', auditUploadDescription: 'Upload an invoice or transaction export in CSV or XLSX format.', runAudit: 'Run Financial Audit', auditRecords: 'Records checked', auditFindings: 'Findings', auditFindingsTitle: 'Audit findings', auditDisclaimer: 'Findings require human review; they are not proof of fraud or automatic corrections.', auditCorrectionTitle: 'Suggested corrections', auditCorrectionIntro: 'Select suggestions and confirm. The original file will not be changed.', auditOldValue: 'Before', auditNewValue: 'After', auditApprove: 'Approve selected corrections and download a copy', auditNoCorrections: 'No safe formatting corrections found.', auditConfirm: 'Approve the selected corrections?', auditApplied: 'Corrected copy is ready.', auditNoSelection: 'Select corrections first.', auditCorrectionError: 'Could not prepare the corrected copy.', auditNoFindings: 'No issues found by the supported rules.', auditRunning: 'Running financial audit...', auditDone: 'Financial audit completed.', auditError: 'Financial audit error', auditRows: 'Rows', auditCritical: 'Critical', auditWarning: 'Warning', auditInfo: 'Information', auditRecommendation: 'Recommendation: verify source documents and transaction history.', auditAiExplanation: 'AI explanation', auditHistoryTitle: 'Recent audit history', auditHistoryEmpty: 'No audit history yet.', ruleDuplicateInvoice: 'Duplicate invoice number', ruleDuplicateTx: 'Duplicate transaction identifier', ruleZero: 'Zero-value transaction', ruleNegative: 'Negative transaction amount', ruleOverdue: 'Potential overdue receivable/payable', ruleBadAmount: 'Invalid amount format', ruleMissingAmount: 'Amount column not found',
         myChats: 'MY CHATS',
         newChat: 'Create new chat',
         newChatName: 'New chat',
@@ -233,6 +241,7 @@ const translations = {
         diagnostics: 'Diaqnostika',
         aiAnalyst: 'AI Analitik',
         reports: 'Hesabatlar',
+        financialAudit: 'Maliyyə auditi', financialAuditTitle: 'AI Financial Auditor', financialAuditDescription: 'ERP maliyyə məlumatlarının müstəqil yoxlanılması.', auditUploadTitle: 'Maliyyə məlumatlarını yükləyin', auditUploadDescription: 'Hesab-faktura və ya əməliyyat faylını CSV və ya XLSX formatında yükləyin.', runAudit: 'Maliyyə auditinə başla', auditRecords: 'Yoxlanılmış qeydlər', auditFindings: 'Aşkarlanmış qeydlər', auditFindingsTitle: 'Audit nəticələri', auditDisclaimer: 'Nəticələr insan tərəfindən yoxlanılmalıdır; bunlar fırıldaqçılığın sübutu və ya avtomatik düzəliş deyil.', auditCorrectionTitle: 'Təklif olunan düzəlişlər', auditCorrectionIntro: 'Təklifləri seçin və təsdiqləyin. İlkin fayl dəyişdirilmir.', auditOldValue: 'Əvvəl', auditNewValue: 'Sonra', auditApprove: 'Seçilmiş düzəlişləri təsdiqləyin və surəti yükləyin', auditNoCorrections: 'Təhlükəsiz format düzəlişi tapılmadı.', auditConfirm: 'Seçilmiş düzəlişləri təsdiqləyirsiniz?', auditApplied: 'Düzəldilmiş surət hazırdır.', auditNoSelection: 'Əvvəlcə düzəlişləri seçin.', auditCorrectionError: 'Düzəldilmiş surəti hazırlamaq mümkün olmadı.', auditNoFindings: 'Dəstəklənən qaydalar üzrə problem aşkarlanmadı.', auditRunning: 'Maliyyə auditi aparılır...', auditDone: 'Maliyyə auditi tamamlandı.', auditError: 'Maliyyə auditi xətası', auditRows: 'Sətirlər', auditCritical: 'Kritik', auditWarning: 'Xəbərdarlıq', auditInfo: 'Məlumat', auditRecommendation: 'Tövsiyə: ilkin sənədləri və əməliyyat tarixçəsini yoxlayın.', auditAiExplanation: 'AI izahı', auditHistoryTitle: 'Son auditlər', auditHistoryEmpty: 'Audit tarixçəsi hələ boşdur.', ruleDuplicateInvoice: 'Təkrarlanan hesab-faktura nömrəsi', ruleDuplicateTx: 'Təkrarlanan əməliyyat identifikatoru', ruleZero: 'Sıfır məbləğli əməliyyat', ruleNegative: 'Mənfi əməliyyat məbləği', ruleOverdue: 'Mümkün gecikmiş debitor/kreditor borcu', ruleBadAmount: 'Məbləğin formatı yanlışdır', ruleMissingAmount: 'Məbləğ sütunu tapılmadı',
         myChats: 'MƏNİM SÖHBƏTLƏRİM',
         newChat: 'Yeni söhbət yarat',
         newChatName: 'Yeni söhbət',
@@ -412,6 +421,7 @@ function applyTranslations() {
     if (latestAnalysis) {
         displayAnalysis(latestAnalysis);
     }
+    if (latestFinancialAudit) renderFinancialAudit(latestFinancialAudit);
 
     updateSelectedDiagnostic(
         selectedDiagnosticId
@@ -463,7 +473,8 @@ const pageTitles = {
     analysis: 'dataAnalysis',
     diagnostics: 'diagnostics',
     analyst: 'aiAnalyst',
-    reports: 'reports'
+    reports: 'reports',
+    'financial-audit': 'financialAudit'
 };
 
 function updatePageTitle() {
@@ -480,7 +491,7 @@ function updatePageTitle() {
 }
 
 function openPage(pageName) {
-    const allowedPages = ['dashboard', 'analysis', 'diagnostics', 'analyst', 'reports'];
+    const allowedPages = ['dashboard', 'analysis', 'diagnostics', 'analyst', 'financial-audit', 'reports'];
     activePage = allowedPages.includes(pageName) ? pageName : 'dashboard';
     localStorage.setItem('dataself_active_page', activePage);
 
@@ -502,6 +513,7 @@ function openPage(pageName) {
     }
 
     updatePageTitle();
+    if (pageName === 'financial-audit') loadFinancialAuditHistory();
 }
 
 document.querySelectorAll('[data-page]').forEach(button => {
@@ -1034,6 +1046,161 @@ async function analyzeFile() {
 }
 
 // =====================================================
+// FINANCIAL AUDITOR MODULE
+// =====================================================
+const auditFileInput = document.getElementById('audit-file-input');
+const auditRunButton = document.getElementById('audit-run-button');
+if (auditFileInput) {
+    auditFileInput.addEventListener('change', () => {
+        const file = auditFileInput.files && auditFileInput.files[0];
+        const label = document.getElementById('audit-selected-file');
+        if (label) label.textContent = file ? file.name : t('fileNotSelected');
+        if (auditRunButton) auditRunButton.disabled = !file;
+        const status = document.getElementById('audit-status');
+        if (status) status.textContent = '';
+    });
+}
+if (auditRunButton) auditRunButton.addEventListener('click', runFinancialAudit);
+
+async function runFinancialAudit() {
+    const file = auditFileInput && auditFileInput.files && auditFileInput.files[0];
+    if (!file) return;
+    const ext = file.name.split('.').pop().toLowerCase();
+    const status = document.getElementById('audit-status');
+    if (!['csv', 'xlsx'].includes(ext)) { alert(t('supportedOnly')); return; }
+    if (file.size > 20 * 1024 * 1024) { alert(t('fileTooLarge')); return; }
+    auditRunButton.disabled = true;
+    if (status) status.textContent = t('auditRunning');
+    const body = new FormData();
+    body.append('file', file);
+    body.append('language', currentLanguage());
+    try {
+        const response = await fetch('/api/financial-audit/file', {method:'POST', body});
+        const data = await response.json();
+        if (!response.ok || data.status !== 'success') throw new Error(data.detail || data.message || t('auditError'));
+        latestFinancialAudit = data;
+        renderFinancialAudit(data);
+        await loadFinancialAuditHistory();
+        if (status) status.textContent = t('auditDone');
+    } catch (error) {
+        if (status) status.textContent = t('auditError') + ': ' + error.message;
+    } finally { auditRunButton.disabled = false; }
+}
+
+async function loadFinancialAuditHistory() {
+    const target = document.getElementById('audit-history');
+    if (!target) return;
+    try {
+        const response = await fetch('/api/financial-audit/history');
+        if (!response.ok) throw new Error('history');
+        const data = await response.json();
+        target.replaceChildren();
+        if (!data.history || !data.history.length) { target.textContent = t('auditHistoryEmpty'); return; }
+        data.history.forEach(item => {
+            const row = document.createElement('p');
+            row.textContent = `${item.created_at} · ${item.file_name} · ${item.total_rows} · ${item.findings_count}`;
+            target.appendChild(row);
+        });
+    } catch (_) { target.textContent = t('auditHistoryEmpty'); }
+}
+
+function renderFinancialAudit(data) {
+    const results = document.getElementById('audit-results');
+    results.hidden = false;
+    const counts = data.severity_counts || {};
+    document.getElementById('audit-records').textContent = data.total_rows ?? 0;
+    document.getElementById('audit-findings').textContent = data.findings_count ?? 0;
+    document.getElementById('audit-critical').textContent = counts.critical ?? 0;
+    document.getElementById('audit-warnings').textContent = counts.warning ?? 0;
+    document.getElementById('audit-file-name').textContent = data.file_name || '';
+    const explanation = document.getElementById('audit-ai-explanation');
+    if (explanation) explanation.textContent = data.ai_explanation || data.message || '';
+    const list = document.getElementById('audit-findings-list');
+    list.replaceChildren();
+    renderCorrectionProposals(data);
+    if (!data.findings || !data.findings.length) {
+        list.textContent = t('auditNoFindings');
+        return;
+    }
+    data.findings.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'audit-finding';
+        const heading = document.createElement('h4');
+        const ruleKeys = {duplicate_invoice:'ruleDuplicateInvoice', duplicate_tx:'ruleDuplicateTx', zero:'ruleZero', negative:'ruleNegative', overdue:'ruleOverdue', bad_amount:'ruleBadAmount', missing_amount:'ruleMissingAmount'};
+        heading.textContent = t(ruleKeys[item.rule] || '') || item.title || t('detectedProblem');
+        const severity = document.createElement('span');
+        severity.className = 'audit-severity ' + (item.severity || 'info');
+        severity.textContent = item.severity === 'critical' ? t('auditCritical') : item.severity === 'warning' ? t('auditWarning') : t('auditInfo');
+        const evidence = document.createElement('p');
+        evidence.textContent = t('auditRows') + ': ' + ((item.rows || []).join(', ') || '—') + ' · ' + (item.row_count || 0);
+        const details = document.createElement('p');
+        details.textContent = item.details || t('auditRecommendation');
+        card.append(heading, severity, evidence, details);
+        list.appendChild(card);
+    });
+}
+
+function renderCorrectionProposals(data) {
+    const host = document.getElementById('audit-corrections');
+    if (!host) return;
+    host.replaceChildren();
+    const title = document.createElement('h3');
+    title.textContent = t('auditCorrectionTitle');
+    const intro = document.createElement('p');
+    intro.textContent = t('auditCorrectionIntro');
+    host.append(title, intro);
+    const proposals = data.correction_proposals || [];
+    if (!proposals.length) {
+        const empty = document.createElement('p');
+        empty.textContent = t('auditNoCorrections');
+        host.appendChild(empty);
+        return;
+    }
+    proposals.forEach(item => {
+        const label = document.createElement('label');
+        label.className = 'correction-proposal';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = item.id;
+        const text = document.createElement('span');
+        text.textContent = `Row ${item.row} · ${item.column}: ${t('auditOldValue')} "${item.old_value}" → ${t('auditNewValue')} "${item.new_value}". ${item.reason}`;
+        label.append(checkbox, text);
+        host.appendChild(label);
+    });
+    const approve = document.createElement('button');
+    approve.type = 'button';
+    approve.textContent = t('auditApprove');
+    approve.addEventListener('click', approveSelectedCorrections);
+    host.appendChild(approve);
+}
+
+async function approveSelectedCorrections() {
+    if (!latestFinancialAudit || !latestFinancialAudit.audit_id) return;
+    const host = document.getElementById('audit-corrections');
+    const selected = [...host.querySelectorAll('input[type="checkbox"]:checked')].map(x => x.value);
+    const status = document.getElementById('audit-status');
+    if (!selected.length) { if (status) status.textContent = t('auditNoSelection'); return; }
+    if (!window.confirm(t('auditConfirm'))) return;
+    try {
+        const response = await fetch('/api/financial-audit/approve-corrections', {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({audit_id: latestFinancialAudit.audit_id, proposal_ids: selected})
+        });
+        if (!response.ok) throw new Error(await response.text());
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `DataSelf_AI_corrected_${(latestFinancialAudit.file_name || 'audit').replace(/\.(xlsx|csv)$/i, '')}.xlsx`;
+        document.body.appendChild(link); link.click(); link.remove();
+        URL.revokeObjectURL(url);
+        if (status) status.textContent = t('auditApplied');
+    } catch (error) {
+        if (status) status.textContent = t('auditCorrectionError') + ' ' + error.message;
+    }
+}
+
+// =====================================================
 // DISPLAY ANALYSIS
 // =====================================================
 
@@ -1318,7 +1485,6 @@ function displayDiagnostics(diagnostics) {
 
 function displayAIReport(report) {
     const container = document.getElementById('ai-report');
-
     if (!container) return;
 
     container.innerHTML = '';

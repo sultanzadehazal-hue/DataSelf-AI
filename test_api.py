@@ -27,7 +27,7 @@ class APITests(unittest.TestCase):
         self.assertEqual(self.client.get('/').status_code, 200)
         status = self.client.get('/api/status')
         self.assertEqual(status.status_code, 200)
-        self.assertEqual(status.json()['version'], '1.0.0')
+        self.assertEqual(status.json()['version'], '1.3.3')
 
     def test_upload_and_history_include_analysis(self):
         csv = (
@@ -57,7 +57,20 @@ class APITests(unittest.TestCase):
             json={'message': 'Hello', 'language': 'en', 'chat_id': 'default'},
         )
         self.assertEqual(response.status_code, 200, response.text)
-        self.assertIn('not configured', response.json()['reply'].lower())
+        self.assertIn('local mode', response.json()['reply'].lower())
+
+    def test_chat_ignores_stale_optional_diagnostic_id(self):
+        response = self.client.post(
+            '/api/chat',
+            json={
+                'message': 'What is the P2P cycle?',
+                'language': 'en',
+                'chat_id': 'default',
+                'diagnostic_id': 999999,
+            },
+        )
+        self.assertEqual(response.status_code, 200, response.text)
+        self.assertIn('Procure-to-Pay', response.json()['reply'])
 
     def test_chat_lifecycle_and_default_chat_protection(self):
         created = self.client.post('/api/chats', json={'title': 'ERP review'})
@@ -172,7 +185,7 @@ class APITests(unittest.TestCase):
         )
         self.assertEqual(opened.status_code, 200, opened.text)
         self.assertEqual(opened.json()['language'], 'en')
-        self.assertIn('not configured', opened.json()['ai_analysis'].lower())
+        self.assertIn('local mode', opened.json()['ai_analysis'].lower())
 
 
 if __name__ == '__main__':

@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title data-i18n="documentTitle">DataSelf AI — Intelligence Platform</title>
-    <link rel="stylesheet" href="/static/style.css?v=1.0.1">
+    <link rel="stylesheet" href="/static/style.css?v=1.1.0">
 </head>
 <body>
+
 <div class="layout">
+
     <aside>
         <div class="brand">
             <b>D</b>
@@ -16,41 +18,57 @@
                 <small>INTELLIGENCE PLATFORM</small>
             </span>
         </div>
+
         <div class="nav-label" data-i18n="workspace">WORKSPACE</div>
+
         <button class="nav-item active" data-page="dashboard">
             ◫ <span data-i18n="dashboard">Dashboard</span>
         </button>
+
         <button class="nav-item" data-page="analysis">
             ▤ <span data-i18n="dataAnalysis">Data Analysis</span>
         </button>
+
         <button class="nav-item" data-page="diagnostics">
             ◈ <span data-i18n="diagnostics">Diagnostics</span>
         </button>
+
         <button class="nav-item" data-page="analyst">
             ✧ <span data-i18n="aiAnalyst">AI Analyst</span>
         </button>
+
+        <button class="nav-item" data-page="financial-audit">
+            ◉ <span data-i18n="financialAudit">Financial Auditor</span>
+        </button>
+
         <button class="nav-item" data-page="reports">
             ▧ <span data-i18n="reports">Reports</span>
         </button>
+
         <div class="sidebar-section">
             <div class="sidebar-section-header">
                 <span class="nav-label" data-i18n="myChats">MY CHATS</span>
                 <button id="new-chat" title="Создать новый чат" data-i18n-title="newChat">＋</button>
             </div>
+
             <div id="chat-list" class="chat-list">
                 <div class="sidebar-empty" data-i18n="loadingChats">Загрузка чатов...</div>
             </div>
         </div>
+
         <div class="sidebar-bottom">
             <div class="system-card">
                 <span class="status-dot"></span>
                 <span data-i18n="systemOnline">System online</span>
                 <small id="status" data-i18n="checking">Проверка…</small>
             </div>
-            <small class="version">DataSelf AI · v1.0</small>
+
+            <small class="version">DataSelf AI · v1.3.3</small>
         </div>
     </aside>
+
     <main>
+
         <header>
             <div>
                 <small>
@@ -58,161 +76,300 @@
                 </small>
                 <h2 id="page-title">Dashboard</h2>
             </div>
+
             <select id="language">
                 <option value="ru">🇷🇺 Русский</option>
                 <option value="en">🇬🇧 English</option>
                 <option value="az">🇦🇿 Azərbaycan dili</option>
             </select>
         </header>
+
         <div class="content">
+
+            <!-- DASHBOARD -->
             <section class="page active" id="page-dashboard">
+
                 <div class="welcome-banner">
                     <div>
-                        <span class="eyebrow" data-i18n="dataIntelligence">DATA INTELLIGENCE SYSTEM</span>
+                        <span class="eyebrow" data-i18n="dataIntelligence">
+                            DATA INTELLIGENCE SYSTEM
+                        </span>
                         <h1 data-i18n="welcomeTitle">Добро пожаловать в DataSelf AI</h1>
-                        <p data-i18n="welcomeDescription">Интеллектуальная диагностика корпоративных данных.</p>
+                        <p data-i18n="welcomeDescription">
+                            Интеллектуальная диагностика корпоративных данных.
+                        </p>
                     </div>
                     <div class="banner-icon">D</div>
                 </div>
+
                 <div class="stats-grid">
+
                     <div class="stat-card">
                         <small data-i18n="rowsChecked">Проверено строк</small>
                         <strong id="stat-rows">0</strong>
                         <span data-i18n="totalProcessed">Всего обработано</span>
                     </div>
+
                     <div class="stat-card">
                         <small data-i18n="problemsFound">Найдено проблем</small>
                         <strong id="stat-issues">0</strong>
                         <span data-i18n="detectedAnomalies">Обнаруженные аномалии</span>
                     </div>
+
                     <div class="stat-card">
                         <small data-i18n="criticalErrors">Критические ошибки</small>
                         <strong id="stat-critical">0</strong>
                         <span data-i18n="requireReview">Требуют проверки</span>
                     </div>
+
                     <div class="stat-card">
                         <small data-i18n="warnings">Предупреждения</small>
                         <strong id="stat-warning">0</strong>
                         <span data-i18n="dataQuality">Data Quality</span>
                     </div>
+
                 </div>
+
                 <div class="section-heading">
                     <div>
                         <h3 data-i18n="quickActions">Быстрые действия</h3>
                         <p data-i18n="startAnalysis">Начни анализ корпоративных данных</p>
                     </div>
                 </div>
+
                 <div class="action-grid">
                     <button class="action-card" data-page="analysis">
                         <span>▤</span>
                         <b data-i18n="analyzeData">Анализ данных</b>
                         <small data-i18n="uploadCsvExcel">Загрузить CSV или Excel</small>
                     </button>
+
                     <button class="action-card" data-page="analyst">
                         <span>✧</span>
                         <b>AI Analyst</b>
                         <small data-i18n="analysisRecommendations">Анализ и рекомендации</small>
                     </button>
+
                     <button class="action-card" data-page="diagnostics">
                         <span>◈</span>
                         <b data-i18n="diagnostics">Диагностика</b>
                         <small data-i18n="erpErrorCheck">Проверка ошибок ERP</small>
                     </button>
                 </div>
+
                 <div class="section-heading">
                     <div>
                         <h3 data-i18n="latestAnalysis">Последний анализ</h3>
                         <p data-i18n="latestResults">Результаты последней проверки</p>
                     </div>
                 </div>
-                <div id="dashboard-summary" class="panel empty-state" data-i18n="noAnalyses">Анализы ещё не проводились.</div>
+
+                <div id="dashboard-summary" class="panel empty-state" data-i18n="noAnalyses">
+                    Анализы ещё не проводились.
+                </div>
+
             </section>
+
+            <!-- DATA ANALYSIS -->
             <section class="page" id="page-analysis">
+
                 <div class="section-heading">
                     <div>
                         <h3 data-i18n="uploadData">Загрузка данных</h3>
-                        <p data-i18n="supportedFiles">Поддерживаются файлы CSV и XLSX до 20 МБ.</p>
+                        <p data-i18n="supportedFiles">
+                            Поддерживаются файлы CSV и XLSX до 20 МБ.
+                        </p>
                     </div>
                 </div>
+
                 <div class="upload-panel">
+
                     <div class="upload-icon">⇧</div>
+
                     <h3 data-i18n="uploadBusinessFile">Загрузи корпоративный файл</h3>
-                    <p data-i18n="selectExcelCsv">Выбери Excel или CSV для автоматической диагностики.</p>
+                    <p data-i18n="selectExcelCsv">
+                        Выбери Excel или CSV для автоматической диагностики.
+                    </p>
+
                     <input type="file" id="file-input" accept=".csv,.xlsx">
-                    <label for="file-input" class="upload-button" data-i18n="chooseFile">Выбрать файл</label>
+
+                    <label for="file-input" class="upload-button" data-i18n="chooseFile">
+                        Выбрать файл
+                    </label>
+
                     <div id="selected-file" data-i18n="noFileSelected">Файл не выбран</div>
-                    <button id="analyze-button" disabled data-i18n="runAnalysis">Запустить анализ</button>
+
+                    <button id="analyze-button" disabled data-i18n="runAnalysis">
+                        Запустить анализ
+                    </button>
+
                     <div id="upload-status"></div>
+
                 </div>
+
                 <div id="analysis-results" hidden>
+
                     <div class="section-heading">
                         <div>
                             <h3 data-i18n="diagnosticResults">Результаты диагностики</h3>
                             <p id="analysis-meta"></p>
                         </div>
                     </div>
+
                     <div id="results-table" class="panel"></div>
+
                 </div>
+
             </section>
+
+            <!-- DIAGNOSTICS -->
             <section class="page" id="page-diagnostics">
+
                 <div class="section-heading">
                     <div>
                         <h3 data-i18n="diagnosticsCenter">Diagnostics Center</h3>
-                        <p data-i18n="detectedProblems">Обнаруженные проблемы и аномалии.</p>
+                        <p data-i18n="detectedProblems">
+                            Обнаруженные проблемы и аномалии.
+                        </p>
                     </div>
                 </div>
-                <div id="diagnostics-list" class="panel empty-state" data-i18n="uploadToSeeDiagnostics">Загрузи файл, чтобы увидеть диагностику.</div>
+
+                <div id="diagnostics-list" class="panel empty-state" data-i18n="uploadToSeeDiagnostics">
+                    Загрузи файл, чтобы увидеть диагностику.
+                </div>
+
                 <div class="section-heading">
                     <div>
                         <h3 data-i18n="diagnosticsHistory">История диагностик</h3>
-                        <p data-i18n="previousChecks">Ранее проведённые проверки файлов.</p>
+                        <p data-i18n="previousChecks">
+                            Ранее проведённые проверки файлов.
+                        </p>
                     </div>
                 </div>
-                <div id="diagnostics-history" class="panel empty-state">Загрузка истории диагностик...</div>
+
+                <div id="diagnostics-history" class="panel empty-state">
+                    Загрузка истории диагностик...
+                </div>
+
             </section>
+
+            <!-- AI ANALYST -->
             <section class="page" id="page-analyst">
+
                 <div class="section-heading">
                     <div>
                         <h3 data-i18n="aiAnalyst">AI Analyst</h3>
-                        <p data-i18n="aiExplanation">Интеллектуальное объяснение результатов диагностики.</p>
+                        <p data-i18n="aiExplanation">
+                            Интеллектуальное объяснение результатов диагностики.
+                        </p>
                     </div>
                 </div>
+
                 <div id="selected-diagnostic" class="panel">
                     <span data-i18n="selectedDiagnostic">Выбранная диагностика:</span>
-                    <strong id="selected-diagnostic-name" data-i18n="latestDiagnostic">Последняя диагностика</strong>
+                    <strong id="selected-diagnostic-name" data-i18n="latestDiagnostic">
+                        Последняя диагностика
+                    </strong>
                 </div>
-                <div id="ai-report" class="panel empty-state" data-i18n="reportAfterAnalysis">AI-отчёт появится после анализа файла.</div>
+
+                <div id="ai-report" class="panel empty-state" data-i18n="reportAfterAnalysis">
+                    AI-отчёт появится после анализа файла.
+                </div>
+
                 <div class="section-heading">
                     <div>
                         <h3 data-i18n="assistantTitle">Ассистент DataSelf AI</h3>
-                        <p data-i18n="askAboutErp">Задай вопрос об ERP, данных или диагностике.</p>
+                        <p data-i18n="askAboutErp">
+                            Задай вопрос об ERP, данных или диагностике.
+                        </p>
                     </div>
                 </div>
+
                 <section id="messages">
                     <div class="welcome">
                         <h3 data-i18n="chatWelcome">Привет. Я DataSelf AI.</h3>
                         <p data-i18n="howCanHelp">Чем могу помочь?</p>
-                        <button class="sample" data-i18n="sampleOracle">Объясни архитектуру Oracle ERP</button>
+                        <button class="sample" data-i18n="sampleOracle">
+                            Объясни архитектуру Oracle ERP
+                        </button>
                     </div>
                 </section>
+
                 <form id="form">
-                    <textarea id="input" rows="2" placeholder="Напиши сообщение..." data-i18n-placeholder="messagePlaceholder"></textarea>
+                    <textarea
+                        id="input"
+                        rows="2"
+                        placeholder="Напиши сообщение..."
+                        data-i18n-placeholder="messagePlaceholder"
+                    ></textarea>
+
                     <button id="send" title="Отправить">↑</button>
                     <small>DataSelf AI Assistant</small>
                 </form>
+
             </section>
+
+            <!-- FINANCIAL AUDITOR -->
+            <section class="page" id="page-financial-audit">
+                <div class="section-heading">
+                    <div>
+                        <h3 data-i18n="financialAuditTitle">AI Financial Auditor</h3>
+                        <p data-i18n="financialAuditDescription">Independent checks of ERP financial exports.</p>
+                    </div>
+                </div>
+                <div class="upload-panel">
+                    <div class="upload-icon">◉</div>
+                    <h3 data-i18n="auditUploadTitle">Upload financial data</h3>
+                    <p data-i18n="auditUploadDescription">Upload an invoice or transaction export in CSV or XLSX format.</p>
+                    <input type="file" id="audit-file-input" accept=".csv,.xlsx">
+                    <label for="audit-file-input" class="upload-button" data-i18n="chooseFile">Choose File</label>
+                    <div id="audit-selected-file" data-i18n="noFileSelected">No file selected</div>
+                    <button id="audit-run-button" disabled data-i18n="runAudit">Run Financial Audit</button>
+                    <div id="audit-status" role="status" aria-live="polite"></div>
+                </div>
+                <div id="audit-results" hidden>
+                    <div class="stats-grid">
+                        <div class="stat-card"><small data-i18n="auditRecords">Records checked</small><strong id="audit-records">0</strong></div>
+                        <div class="stat-card"><small data-i18n="auditFindings">Findings</small><strong id="audit-findings">0</strong></div>
+                        <div class="stat-card"><small data-i18n="criticalErrors">Critical</small><strong id="audit-critical">0</strong></div>
+                        <div class="stat-card"><small data-i18n="warnings">Warnings</small><strong id="audit-warnings">0</strong></div>
+                    </div>
+                    <div class="section-heading"><div><h3 data-i18n="auditFindingsTitle">Audit findings</h3><p id="audit-file-name"></p></div></div>
+                    <div id="audit-findings-list" class="panel"></div>
+                    <div id="audit-corrections" class="panel correction-panel"></div>
+                    <div class="section-heading"><div><h3 data-i18n="auditAiExplanation">AI explanation</h3></div></div>
+                    <div id="audit-ai-explanation" class="panel"></div>
+                    <div class="section-heading"><div><h3 data-i18n="auditHistoryTitle">Recent audit history</h3></div></div>
+                    <div id="audit-history" class="panel"></div>
+                    <p class="audit-disclaimer" data-i18n="auditDisclaimer">Findings are indicators for human review, not proof of fraud or an automatic correction.</p>
+                </div>
+            </section>
+
+            <!-- REPORTS -->
             <section class="page" id="page-reports">
+
                 <div class="section-heading">
                     <div>
                         <h3 data-i18n="reports">Reports</h3>
-                        <p data-i18n="latestReport">Последний сформированный отчёт.</p>
+                        <p data-i18n="latestReport">
+                            Последний сформированный отчёт.
+                        </p>
                     </div>
                 </div>
-                <div id="report-content" class="panel empty-state" data-i18n="noReports">Отчётов пока нет.</div>
+
+                <div id="report-content" class="panel empty-state" data-i18n="noReports">
+                    Отчётов пока нет.
+                </div>
+
             </section>
+
         </div>
+
     </main>
+
 </div>
-<script src="/static/app.js?v=1.0.1"></script>
+
+<script src="/static/app.js?v=1.3.3"></script>
+
 </body>
 </html>
